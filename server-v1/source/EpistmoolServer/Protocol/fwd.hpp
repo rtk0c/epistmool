@@ -4,8 +4,8 @@ namespace Epistmool::Server{
 
 // Command.hpp
 class ProtocolMessage;
-struct ProtocolRequest;
-struct ProtocolReply;
+class ProtocolRequest;
+class ProtocolReply;
 
 // Error.hpp
 struct ProtocolError;

@@ -8,8 +8,7 @@ class QJsonDocument;
 
 namespace Epistmool::Server {
 
-struct ConnectionId
-{
+struct ConnectionId {
 	int index;
 	int generation;
 

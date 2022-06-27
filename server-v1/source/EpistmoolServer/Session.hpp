@@ -9,12 +9,13 @@
 
 namespace Epistmool::Server {
 
-struct SessionId
-{
+struct SessionId {
 	int index;
 
 	static SessionId makeInvalid();
 	bool isInvalid() const;
+
+	bool operator==(const SessionId&) const = default;
 };
 
 class Session
@@ -26,7 +27,7 @@ private:
 	SessionId mSessionId;
 
 public:
-	Session(SessionId id);
+	explicit Session(SessionId id);
 
 	SessionId getSessionId() const;
 	const std::vector<ConnectionId>& getConnections() const;

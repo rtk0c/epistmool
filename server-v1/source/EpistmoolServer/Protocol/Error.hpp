@@ -6,8 +6,7 @@
 #include <QVersionNumber>
 
 namespace Epistmool::Server {
-struct ProtocolError
-{
+struct ProtocolError {
 	QVersionNumber since;
 	QLatin1String name;
 };

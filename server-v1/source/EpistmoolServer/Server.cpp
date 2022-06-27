@@ -51,6 +51,7 @@ void Server::onMessage(const QJsonDocument& message, ConnectionId connId)
 	// Extract as empty string if non-existent
 	auto versionString = root.value("version").toString();
 
+	// TODO handle if id field is not here?
 	int id = root.value("id").toInt();
 
 	SessionId sessionId;
