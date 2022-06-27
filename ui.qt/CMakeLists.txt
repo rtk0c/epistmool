@@ -4,24 +4,25 @@ project(EpistmoolUI VERSION 0.1 LANGUAGES CXX)
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(Qt6 6.2 COMPONENTS Quick REQUIRED)
+find_package(Qt6 6.2 COMPONENTS Widgets Quick REQUIRED)
 
 qt_add_executable(appEpistmoolUI
     source/main.cpp
     source/fwd.hpp
-    source/document.hpp source/document.cpp
     source/knowledgefragment.hpp source/knowledgefragment.cpp
     source/keyword.hpp source/keyword.cpp
 )
 
-
 qt_add_qml_module(appEpistmoolUI
     URI EpistmoolUI
     VERSION 1.0
+    SOURCES
+        source/document.hpp source/document.cpp
     QML_FILES
         source/qml/MainWindow.qml
-        source/qml/GoToKnowledge.qml
+        source/qml/Navigator.qml
         source/qml/Document.qml
+        source/qml/GoToKnowledge.qml
 )
 
 set_target_properties(appEpistmoolUI PROPERTIES
@@ -39,5 +40,6 @@ PRIVATE
 )
 target_link_libraries(appEpistmoolUI
 PRIVATE
+    Qt6::Widgets
     Qt6::Quick
 )

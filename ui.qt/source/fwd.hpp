@@ -1,8 +1,7 @@
 #pragma once
 
 // document.hpp
-class DocumentBlock;
-class DocumentModel;
+class DocumentHandler;
 
 // keyword.hpp
 class Keyword;

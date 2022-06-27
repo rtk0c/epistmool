@@ -1,35 +1,29 @@
 #include "document.hpp"
 
-#include <QMetaType>
+#include <QBrush>
+#include <QColor>
+#include <QTextCursor>
 #include <QVariant>
 
-DocumentBlock::DocumentBlock(QObject* parent)
+DocumentHandler::DocumentHandler(QObject* parent)
 	: QObject{ parent }
 {
 }
 
-DocumentModel* DocumentBlock::getModel() const
-{
-	return mModel;
-}
-
-void DocumentBlock::setModel(DocumentModel* newModel)
-{
-	mModel = newModel;
-}
-
-QQuickTextDocument* DocumentBlock::getDoc() const
+QQuickTextDocument* DocumentHandler::getDoc() const
 {
 	return mDoc;
 }
 
-void DocumentBlock::setDoc(QQuickTextDocument* newDoc)
+void DocumentHandler::setDoc(QQuickTextDocument* newDoc)
 {
 	if (mDoc != newDoc) {
-		if (mDoc) {
-			disconnect(mDoc->textDocument(), nullptr, this, nullptr);
-		}
+		auto oldDoc = mDoc;
 		mDoc = newDoc;
+
+		if (oldDoc) {
+			disconnect(oldDoc->textDocument(), nullptr, this, nullptr);
+		}
 		if (newDoc) {
 			connect(newDoc->textDocument(), &QTextDocument::modificationChanged, this, [&]() {
 				// TODO add a timer to wait for 1 second before updating?
@@ -37,42 +31,122 @@ void DocumentBlock::setDoc(QQuickTextDocument* newDoc)
 				emit modificationChanged();
 			});
 		}
-		emit docChanged();
+
+		emit docChanged(oldDoc);
 	}
 }
 
-const QDateTime& DocumentBlock::getModifyTime() const
+const QDateTime& DocumentHandler::getModifyTime() const
 {
 	return mModifyTime;
 }
 
-void DocumentModel::appendBlock(DocumentBlock* block)
+int DocumentHandler::getCursorPos() const
 {
-	mBlocks.push_back(block);
+	return mCursorPos;
 }
 
-int DocumentModel::rowCount(const QModelIndex& parent) const
+void DocumentHandler::setCursorPos(int newCursorPos)
 {
-	return mBlocks.size();
+	if (mCursorPos == newCursorPos) {
+		return;
+	}
+	mCursorPos = newCursorPos;
+	emit cursorPosChanged();
 }
 
-QVariant DocumentModel::data(const QModelIndex& index, int role) const
+int DocumentHandler::getSelectionBegin() const
 {
-	if (index.row() < 0 || index.row() >= mBlocks.size()) {
-		return QVariant();
+	return mSelectionBegin;
+}
+
+void DocumentHandler::setSelectionBegin(int newSelectionBegin)
+{
+	if (mSelectionBegin == newSelectionBegin) {
+		return;
+	}
+	mSelectionBegin = newSelectionBegin;
+	emit selectionBeginChanged();
+}
+
+int DocumentHandler::getSelectionEnd() const
+{
+	return mSelectionEnd;
+}
+
+void DocumentHandler::setSelectionEnd(int newSelectionEnd)
+{
+	if (mSelectionEnd == newSelectionEnd) {
+		return;
+	}
+	mSelectionEnd = newSelectionEnd;
+	emit selectionEndChanged();
+}
+
+QFont DocumentHandler::getActiveFont() const
+{
+	auto cursor = makeTextCursor();
+	if (cursor.isNull()) {
+		return mDoc->textDocument()->defaultFont();
+	}
+	auto format = cursor.charFormat();
+	return format.font();
+}
+
+void DocumentHandler::setActiveFont(const QFont& font)
+{
+	auto cursor = makeTextCursor();
+	if (!cursor.isNull() && cursor.charFormat().font() == font) {
+		return;
 	}
 
-	switch (role) {
-		case Qt::DisplayRole: return QVariant::fromValue(mBlocks[index.row()]);
-		case ModifyTimeRole: return mBlocks[index.row()]->getModifyTime();
-		default: return QVariant();
-	}
+	QTextCharFormat format;
+	format.setFont(font);
+	mergeFormatOnWordOrSelection(format);
+
+	emit activeFontChanged();
 }
 
-QHash<int, QByteArray> DocumentModel::roleNames() const
+QColor DocumentHandler::getActiveTextColor() const
 {
-	QHash<int, QByteArray> roles;
-	roles[Qt::DisplayRole] = "display",
-	roles[ModifyTimeRole] = "modifyTime";
-	return roles;
+	auto cursor = makeTextCursor();
+	if (cursor.isNull()) {
+		return QColor(Qt::black);
+	}
+	QTextCharFormat format = cursor.charFormat();
+	return format.foreground().color();
+}
+
+void DocumentHandler::setActiveTextColor(const QColor& color)
+{
+	QTextCharFormat format;
+	format.setForeground(QBrush(color));
+	mergeFormatOnWordOrSelection(format);
+	emit activeTextColorChanged();
+}
+
+QTextCursor DocumentHandler::makeTextCursor() const
+{
+	auto doc = mDoc->textDocument();
+	if (!doc) {
+		return QTextCursor();
+	}
+
+	QTextCursor cursor(doc);
+	if (mSelectionBegin != mSelectionEnd) {
+		cursor.setPosition(mSelectionBegin);
+		cursor.setPosition(mSelectionEnd, QTextCursor::KeepAnchor);
+	} else {
+		cursor.setPosition(mCursorPos);
+	}
+	return cursor;
+}
+
+void DocumentHandler::mergeFormatOnWordOrSelection(const QTextCharFormat& format)
+{
+	auto cursor = makeTextCursor();
+	if (!cursor.hasSelection()) {
+		cursor.select(QTextCursor::WordUnderCursor);
+	}
+	cursor.mergeCharFormat(format);
 }

@@ -6,7 +6,16 @@ Window {
     visible: true
     title: qsTr("Hello World")
 
+    Navigator {
+        id: navigator
+        width: childrenRect.width
+        height: parent.height
+    }
+
     Document {
-        id: doc
+        id: document
+        height: parent.height
+        anchors.left: navigator.right
+        anchors.right: parent.right
     }
 }

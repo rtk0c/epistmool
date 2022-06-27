@@ -1,13 +1,13 @@
-#include <QGuiApplication>
+#include <QApplication>
 #include <QLocale>
 #include <QQmlApplicationEngine>
 #include <QTranslator>
 
 int main(int argc, char *argv[])
 {
-    QGuiApplication app(argc, argv);
+	QApplication app(argc, argv);
 
-    QTranslator translator;
+	QTranslator translator;
     const QStringList uiLanguages = QLocale::system().uiLanguages();
     for (const QString& locale : uiLanguages) {
         const QString baseName = "EpistmoolUI_" + QLocale(locale).name();
