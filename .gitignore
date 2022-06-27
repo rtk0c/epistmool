@@ -1,1 +1,13 @@
-build/
+# Ignore everything in the project root directory,
+/*
+
+# except...
+!common/
+!docs/
+!server-v1/
+!ui.qt/
+
+!.gitignore
+!.editorconfig
+!LICENSE
+!README.md
