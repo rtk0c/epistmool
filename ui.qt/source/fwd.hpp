@@ -1,13 +1,13 @@
 #pragma once
 
-// document.hpp
+// Document.hpp
 class DocumentHandler;
 
-// keyword.hpp
+// Keyword.hpp
 class Keyword;
 class KeywordDatabase;
 
-// knowledgefragment.cpp
+// Knowledgefragment.cpp
 struct KnowledgeId;
 class KnowledgeFragment;
 class KnowledgeDatabase;

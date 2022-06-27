@@ -1,11 +1,11 @@
-#include "knowledgefragment.hpp"
+#include "KnowledgeFragment.hpp"
 
 KnowledgeFragment::KnowledgeFragment(KnowledgeId id)
-	: id{ id }
+	: mId{ id }
 {
 }
 
 KnowledgeId KnowledgeFragment::getId() const
 {
-	return id;
+	return mId;
 }

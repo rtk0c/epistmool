@@ -1,4 +1,4 @@
-#include "document.hpp"
+#include "Document.hpp"
 
 #include <QBrush>
 #include <QColor>

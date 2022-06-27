@@ -8,8 +8,8 @@
 class Keyword
 {
 private:
-	QString name;
-	std::vector<KnowledgeId> associations;
+	QString mName;
+	std::vector<KnowledgeId> mAssociations;
 
 public:
 	Keyword(const QString& name);

@@ -1,9 +1,9 @@
-#include "keyword.hpp"
+#include "Keyword.hpp"
 
-#include "knowledgefragment.hpp"
+#include "KnowledgeFragment.hpp"
 
 Keyword::Keyword(const QString& name)
-	: name(name)
+	: mName(name)
 {
 }
 

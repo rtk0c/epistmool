@@ -14,9 +14,9 @@ struct KnowledgeId
 class KnowledgeFragment
 {
 private:
-	QDateTime createTime;
-	QDateTime modifyTime;
-	KnowledgeId id;
+	QDateTime mCreateTime;
+	QDateTime mModifyTime;
+	KnowledgeId mId;
 
 public:
     KnowledgeFragment(KnowledgeId id);
@@ -27,9 +27,9 @@ public:
 class KnowledgeDatabase
 {
 private:
-    std::vector<KnowledgeFragment> storage;
-    std::vector<size_t> index; // Mapping from KnowledgeId (index) to `storage` index
-    KnowledgeId nextId;
+	std::vector<KnowledgeFragment> mStorage;
+	std::vector<size_t> mIndex; // Mapping from KnowledgeId (index) to `storage` index
+	KnowledgeId mNextId;
 
 public:
     KnowledgeId allocateFragment();

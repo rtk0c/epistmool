@@ -8,14 +8,14 @@ int main(int argc, char *argv[])
 	QApplication app(argc, argv);
 
 	QTranslator translator;
-    const QStringList uiLanguages = QLocale::system().uiLanguages();
-    for (const QString& locale : uiLanguages) {
-        const QString baseName = "EpistmoolUI_" + QLocale(locale).name();
-        if (translator.load(":/i18n/" + baseName)) {
+	const QStringList uiLanguages = QLocale::system().uiLanguages();
+	for (const QString& locale : uiLanguages) {
+		const QString baseName = "EpistmoolUI_" + QLocale(locale).name();
+		if (translator.load(":/i18n/" + baseName)) {
             app.installTranslator(&translator);
             break;
-        }
-    }
+		}
+	}
 
 	QQmlApplicationEngine engine;
 	const QUrl url(u"qrc:/EpistmoolUI/source/qml/MainWindow.qml"_qs);
