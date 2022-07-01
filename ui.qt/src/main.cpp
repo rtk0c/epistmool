@@ -8,7 +8,7 @@ int main(int argc, char *argv[])
 	QApplication app(argc, argv);
 
 	QTranslator translator;
-	const QStringList uiLanguages = QLocale::system().uiLanguages();
+	QStringList uiLanguages = QLocale::system().uiLanguages();
 	for (const QString& locale : uiLanguages) {
 		const QString baseName = "EpistmoolUI_" + QLocale(locale).name();
 		if (translator.load(":/i18n/" + baseName)) {
@@ -18,7 +18,7 @@ int main(int argc, char *argv[])
 	}
 
 	QQmlApplicationEngine engine;
-	const QUrl url(u"qrc:/EpistmoolUI/source/qml/MainWindow.qml"_qs);
+	QUrl url(u"qrc:/EpistmoolUI/qml/MainWindow.qml"_qs);
 	QObject::connect(
 		&engine,
 		&QQmlApplicationEngine::objectCreated,
