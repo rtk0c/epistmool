@@ -2,6 +2,7 @@
 doctest/2.4.8
 
 [generators]
+cmake
 cmake_find_package
 
 [options]

@@ -10,12 +10,12 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 find_package(Qt6 6.2 COMPONENTS Core Network Sql REQUIRED)
 find_package(doctest REQUIRED)
 
+file(GLOB_RECURSE EpistmoolServer_SRC_HPP_FILES source/*.hpp)
+file(GLOB_RECURSE EpistmoolServer_SRC_CPP_FILES source/*.cpp)
 qt_add_executable(EpistmoolServer
-    source/all_fwd.hpp
-    source/header_only.cpp
-    source/main.cpp
+    ${EpistmoolServer_SRC_HPP_FILES}
+    ${EpistmoolServer_SRC_CPP_FILES}
 )
-add_subdirectory(source/EpistmoolServer)
 
 target_include_directories(EpistmoolServer PRIVATE source)
 target_compile_definitions(EpistmoolServer PRIVATE
