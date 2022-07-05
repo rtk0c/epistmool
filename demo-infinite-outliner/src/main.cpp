@@ -10,7 +10,7 @@ int main(int argc, char* argv[])
 	QTranslator translator;
 	QStringList uiLanguages = QLocale::system().uiLanguages();
 	for (const QString& locale : uiLanguages) {
-		const QString baseName = "hollet_" + QLocale(locale).name();
+		const QString baseName = "DemoInfiniteOutliner_" + QLocale(locale).name();
 		if (translator.load(":/i18n/" + baseName)) {
 			app.installTranslator(&translator);
 			break;
@@ -18,7 +18,7 @@ int main(int argc, char* argv[])
 	}
 
 	QQmlApplicationEngine engine;
-	QUrl url(u"qrc:/Hollet/qml/MainWindow.qml"_qs);
+	QUrl url(u"qrc:/DemoInfiniteOutliner/qml/MainWindow.qml"_qs);
 	QObject::connect(
 		&engine,
 		&QQmlApplicationEngine::objectCreated,
